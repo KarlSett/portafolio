@@ -1,0 +1,43 @@
+---
+import { ENGINEERING_LEDGER, PROFILE } from '../data/portfolio';
+---
+
+<section id="sobre-mi" class="border-b border-black/10 py-20 sm:py-24">
+  <div class="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-6" data-reveal>
+      <h2 class="font-display heading-balance text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+        Ingeniería con criterio visual.
+      </h2>
+
+      <div class="copy-pretty mt-6 space-y-4 text-base leading-relaxed text-ink-muted">
+        <p>
+          Como estudiante de <strong class="font-medium text-ink">{PROFILE.degree}</strong> en{' '}
+          <strong class="font-medium text-ink">{PROFILE.university}</strong>, me interesa el punto donde la base
+          técnica sólida —estructuras de datos, arquitectura limpia y control de memoria— se encuentra con interfaces
+          claras y experiencias 3D fluidas.
+        </p>
+        <p>
+          Disfruto tanto construir la lógica de un sistema en <span class="text-ink">Rust</span> o una aplicación con
+          <span class="text-ink">Next.js</span> y <span class="text-ink">Astro</span>, como escribir shaders y mecánicas
+          en <span class="text-ink">Unity</span> o <span class="text-ink">Three.js</span> para que una web tenga vida
+          propia sin perder velocidad ni legibilidad.
+        </p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6" data-reveal data-reveal-delay="80">
+      <dl class="divide-y divide-black/10 rounded-2xl border border-black/10 bg-plate">
+        {
+          ENGINEERING_LEDGER.map((row) => (
+            <div class="grid grid-cols-1 gap-1.5 px-6 py-5 sm:grid-cols-12 sm:gap-4">
+              <dt class="text-xs font-semibold tracking-wide text-ink-muted uppercase sm:col-span-4 sm:pt-0.5">
+                {row.label}
+              </dt>
+              <dd class="text-sm font-medium text-ink sm:col-span-8">{row.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

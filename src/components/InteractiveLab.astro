@@ -1,0 +1,201 @@
+---
+const presets = [
+  { id: 'terrain', label: 'Terreno' },
+  { id: 'wave', label: 'Onda' },
+  { id: 'lattice', label: 'Retícula' },
+];
+---
+
+<section id="lab" class="stage-dark bg-stage py-20 text-stage-ink sm:py-24">
+  <div class="mx-auto max-w-[1320px] px-5 sm:px-8">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between" data-reveal>
+      <div>
+        <h2 class="font-display heading-balance text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
+          Laboratorio de shaders en vivo
+        </h2>
+        <p class="copy-pretty mt-3 max-w-[60ch] text-base text-stage-muted">
+          Campo de elevación calculado en GPU con GLSL y Three.js. Ajusta la geometría en tiempo real o mueve el cursor sobre la malla.
+        </p>
+      </div>
+
+      <div
+        role="tablist"
+        aria-label="Modo del campo 3D"
+        class="inline-flex w-fit rounded-xl border border-white/12 bg-stage-surface p-1"
+      >
+        {
+          presets.map((preset, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              data-lab-preset={preset.id}
+              class={`pressable rounded-lg px-3.5 py-1.5 text-sm font-medium ${
+                index === 0
+                  ? 'bg-stage-cobalt text-white'
+                  : 'text-stage-muted hover:text-white'
+              }`}
+            >
+              {preset.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12" data-reveal>
+      <!-- Three.js Canvas -->
+      <div class="relative overflow-hidden rounded-2xl border border-white/12 bg-stage lg:col-span-8">
+        <canvas
+          id="lab-canvas"
+          aria-label="Terreno paramétrico interactivo renderizado con Three.js y shaders GLSL"
+          class="h-[340px] w-full touch-none sm:h-[420px] lg:h-[460px]"
+        ></canvas>
+      </div>
+
+      <!-- Tactile parameter workbench -->
+      <div class="flex flex-col justify-between rounded-2xl border border-white/12 bg-stage-surface p-6 sm:p-7 lg:col-span-4">
+        <div class="space-y-6">
+          <div class="border-b border-white/10 pb-4">
+            <h3 class="font-display text-lg font-semibold text-white">Parámetros del shader</h3>
+            <p class="mt-1 text-xs text-stage-muted">
+              Uniforms enviados directamente al vertex y fragment shader.
+            </p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-sm">
+              <label for="lab-frequency" class="font-medium text-stage-ink">Frecuencia</label>
+              <output id="lab-frequency-val" for="lab-frequency" class="font-mono text-xs text-stage-cobalt tabular">
+                1.50
+              </output>
+            </div>
+            <input
+              id="lab-frequency"
+              type="range"
+              min="0.6"
+              max="3.2"
+              step="0.05"
+              value="1.5"
+              class="lab-range mt-3"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-sm">
+              <label for="lab-elevation" class="font-medium text-stage-ink">Elevación</label>
+              <output id="lab-elevation-val" for="lab-elevation" class="font-mono text-xs text-stage-cobalt tabular">
+                0.95
+              </output>
+            </div>
+            <input
+              id="lab-elevation"
+              type="range"
+              min="0.2"
+              max="1.8"
+              step="0.05"
+              value="0.95"
+              class="lab-range mt-3"
+            />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-sm">
+              <label for="lab-speed" class="font-medium text-stage-ink">Velocidad</label>
+              <output id="lab-speed-val" for="lab-speed" class="font-mono text-xs text-stage-cobalt tabular">
+                1.00x
+              </output>
+            </div>
+            <input
+              id="lab-speed"
+              type="range"
+              min="0.0"
+              max="2.5"
+              step="0.1"
+              value="1.0"
+              class="lab-range mt-3"
+            />
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+          <button
+            id="lab-reset"
+            type="button"
+            class="pressable rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-stage-ink hover:border-white/35"
+          >
+            Restablecer valores
+          </button>
+          <span class="font-mono text-[11px] text-stage-muted">7,920 vértices</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initLabScene, type LabPreset } from '../scripts/labScene';
+
+  const canvas = document.getElementById('lab-canvas') as HTMLCanvasElement | null;
+  const presetBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lab-preset]'));
+  const freqInput = document.getElementById('lab-frequency') as HTMLInputElement | null;
+  const elevInput = document.getElementById('lab-elevation') as HTMLInputElement | null;
+  const speedInput = document.getElementById('lab-speed') as HTMLInputElement | null;
+  const freqOut = document.getElementById('lab-frequency-val');
+  const elevOut = document.getElementById('lab-elevation-val');
+  const speedOut = document.getElementById('lab-speed-val');
+  const resetBtn = document.getElementById('lab-reset');
+
+  if (canvas) {
+    const lab = initLabScene(canvas);
+
+    const setPreset = (preset: LabPreset, activeBtn?: HTMLButtonElement) => {
+      lab.setParams({ preset });
+      presetBtns.forEach((btn) => {
+        const isActive = activeBtn ? btn === activeBtn : btn.dataset.labPreset === preset;
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.classList.toggle('bg-stage-cobalt', isActive);
+        btn.classList.toggle('text-white', isActive);
+        btn.classList.toggle('text-stage-muted', !isActive);
+      });
+    };
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const preset = btn.dataset.labPreset as LabPreset | undefined;
+        if (preset) setPreset(preset, btn);
+      });
+    });
+
+    freqInput?.addEventListener('input', () => {
+      const val = Number(freqInput.value);
+      if (freqOut) freqOut.textContent = val.toFixed(2);
+      lab.setParams({ frequency: val });
+    });
+
+    elevInput?.addEventListener('input', () => {
+      const val = Number(elevInput.value);
+      if (elevOut) elevOut.textContent = val.toFixed(2);
+      lab.setParams({ elevation: val });
+    });
+
+    speedInput?.addEventListener('input', () => {
+      const val = Number(speedInput.value);
+      if (speedOut) speedOut.textContent = `${val.toFixed(2)}x`;
+      lab.setParams({ speed: val });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      if (freqInput) freqInput.value = '1.5';
+      if (elevInput) elevInput.value = '0.95';
+      if (speedInput) speedInput.value = '1.0';
+      if (freqOut) freqOut.textContent = '1.50';
+      if (elevOut) elevOut.textContent = '0.95';
+      if (speedOut) speedOut.textContent = '1.00x';
+      lab.setParams({ frequency: 1.5, elevation: 0.95, speed: 1.0, preset: 'terrain' });
+      setPreset('terrain');
+    });
+
+    window.addEventListener('pagehide', () => lab.destroy(), { once: true });
+  }
+</script>

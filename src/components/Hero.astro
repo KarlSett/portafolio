@@ -1,0 +1,211 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<section id="inicio" class="relative border-b border-black/10">
+  <div class="mx-auto grid max-w-[1320px] grid-cols-1 gap-10 px-5 pt-10 pb-14 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:items-center lg:gap-12 lg:py-12">
+    <!-- Editorial / Engineering Copy -->
+    <div class="flex flex-col justify-center lg:col-span-6">
+      <div class="inline-flex w-fit items-center gap-2 rounded-full border border-black/10 bg-plate px-3 py-1 text-xs font-medium text-ink-muted">
+        <span class="h-1.5 w-1.5 rounded-full bg-cobalt" aria-hidden="true"></span>
+        <span>{PROFILE.degree} · {PROFILE.university}</span>
+      </div>
+
+      <h1 class="font-display heading-balance mt-6 text-[clamp(2.5rem,5.2vw,4.5rem)] leading-[0.98] font-semibold tracking-[-0.035em] text-ink">
+        Construyo software web, sistemas en Rust y mundos 3D que responden con precisión.
+      </h1>
+
+      <p class="copy-pretty mt-6 max-w-[58ch] text-base leading-relaxed text-ink-muted sm:text-lg">
+        Soy <strong class="font-medium text-ink">{PROFILE.name}</strong>. Combino arquitectura moderna con
+        <span class="text-ink">Astro</span> y <span class="text-ink">Next.js</span>, rendimiento de sistemas en
+        <span class="text-ink">Rust</span> y gráficos en tiempo real con <span class="text-ink">Unity</span> y
+        <span class="text-ink">Three.js</span>.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3.5">
+        <a
+          href="#proyectos"
+          class="pressable inline-flex items-center gap-2.5 rounded-xl bg-cobalt px-5 py-3 text-sm font-medium text-white hover:bg-cobalt-hover"
+        >
+          <span>Explorar proyectos</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+        <a
+          href="#lab"
+          class="pressable inline-flex items-center gap-2 rounded-xl border border-black/15 bg-plate px-5 py-3 text-sm font-medium text-ink hover:border-black/30 hover:bg-surface"
+        >
+          <span>Probar laboratorio 3D</span>
+        </a>
+      </div>
+
+      <!-- Grounded technical strip -->
+      <dl class="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-black/10 pt-6 sm:grid-cols-4">
+        <div>
+          <dt class="text-xs text-ink-muted">Web & SSR</dt>
+          <dd class="mt-0.5 font-display text-sm font-semibold text-ink">Astro · Next.js</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-ink-muted">Sistemas</dt>
+          <dd class="mt-0.5 font-display text-sm font-semibold text-ink">Rust · WASM</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-ink-muted">Tiempo real</dt>
+          <dd class="mt-0.5 font-display text-sm font-semibold text-ink">Unity · Three.js</dd>
+        </div>
+        <div>
+          <dt class="text-xs text-ink-muted">Base</dt>
+          <dd class="mt-0.5 font-display text-sm font-semibold text-ink">{PROFILE.university}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <!-- Interactive Three.js Specimen Stage -->
+    <div class="lg:col-span-6">
+      <div class="specimen-grid relative flex flex-col overflow-hidden rounded-2xl border border-black/12 bg-plate shadow-[0_24px_56px_-24px_rgba(14,17,22,0.16)]">
+        <!-- Top stage bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/10 bg-canvas/85 px-4 py-3 backdrop-blur-sm">
+          <div class="flex items-center gap-2 font-mono text-xs text-ink-muted">
+            <span class="inline-block h-2 w-2 rounded-full bg-cobalt" aria-hidden="true"></span>
+            <span>ESCULTURA PARAMÉTRICA · WEBGL</span>
+          </div>
+
+          <!-- 3-mode switcher -->
+          <div
+            role="tablist"
+            aria-label="Modo de renderizado 3D"
+            class="inline-flex rounded-lg border border-black/10 bg-surface p-0.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-hero-mode="solid"
+              class="pressable rounded-md bg-plate px-3 py-1 text-xs font-medium text-ink shadow-xs"
+            >
+              Sólido
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-hero-mode="wireframe"
+              class="pressable rounded-md px-3 py-1 text-xs font-medium text-ink-muted hover:text-ink"
+            >
+              Malla
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-hero-mode="shader"
+              class="pressable rounded-md px-3 py-1 text-xs font-medium text-ink-muted hover:text-ink"
+            >
+              Shader
+            </button>
+          </div>
+        </div>
+
+        <!-- Canvas stage -->
+        <div class="relative h-[360px] w-full sm:h-[440px] lg:h-[490px]">
+          <canvas
+            id="hero-canvas"
+            aria-label="Escultura paramétrica interactiva en Three.js. Arrastra para rotar o haz clic para generar un impulso."
+            class="h-full w-full cursor-grab touch-none active:cursor-grabbing"
+          ></canvas>
+
+          <!-- Graceful WebGL fallback -->
+          <div
+            id="hero-fallback"
+            class="hidden h-full w-full flex-col items-center justify-center gap-3 p-8 text-center"
+          >
+            <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true">
+              <polygon
+                points="36,8 62,23 62,49 36,64 10,49 10,23"
+                stroke="#0047FF"
+                stroke-width="1.5"
+                fill="#DCE6FF"
+                fill-opacity="0.45"
+              />
+              <polygon points="36,8 62,23 36,36 10,23" stroke="#0E1116" stroke-width="1.2" />
+              <line x1="36" y1="36" x2="36" y2="64" stroke="#0E1116" stroke-width="1.2" />
+            </svg>
+            <p class="max-w-xs text-sm text-ink-muted">
+              Vista 3D en modo estático: tu navegador desactivó WebGL o la aceleración por hardware.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom telemetry bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-black/10 bg-canvas/90 px-4 py-2.5 font-mono text-[11px] text-ink-muted tabular">
+          <div class="flex items-center gap-4">
+            <span>FPS: <strong id="hero-fps" class="font-medium text-ink">60</strong></span>
+            <span>TRIÁNGULOS: <strong id="hero-tris" class="font-medium text-ink">—</strong></span>
+            <span class="hidden sm:inline">
+              PTR: <strong id="hero-ptr" class="font-medium text-ink">0.00, 0.00</strong>
+            </span>
+          </div>
+          <span class="text-ink-muted">Arrastra para rotar · Clic para pulso</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initHeroScene, type HeroRenderMode } from '../scripts/heroScene';
+
+  const canvas = document.getElementById('hero-canvas') as HTMLCanvasElement | null;
+  const fallback = document.getElementById('hero-fallback');
+  const fpsEl = document.getElementById('hero-fps');
+  const trisEl = document.getElementById('hero-tris');
+  const ptrEl = document.getElementById('hero-ptr');
+  const modeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-mode]'));
+
+  if (canvas) {
+    const controller = initHeroScene(canvas, {
+      onTelemetry: ({ fps, triangles, pointerX, pointerY }) => {
+        if (fpsEl) fpsEl.textContent = fps === 0 ? 'PAUSA' : String(fps);
+        if (trisEl) trisEl.textContent = triangles.toLocaleString('es-ES');
+        if (ptrEl) ptrEl.textContent = `${pointerX.toFixed(2)}, ${pointerY.toFixed(2)}`;
+      },
+      onFallback: () => {
+        canvas.classList.add('hidden');
+        fallback?.classList.remove('hidden');
+        fallback?.classList.add('flex');
+      },
+    });
+
+    const activateTab = (target: HTMLButtonElement) => {
+      const mode = target.dataset.heroMode as HeroRenderMode | undefined;
+      if (!mode) return;
+      controller.setMode(mode);
+
+      modeButtons.forEach((btn) => {
+        const isActive = btn === target;
+        btn.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          btn.classList.add('bg-plate', 'text-ink', 'shadow-xs');
+          btn.classList.remove('text-ink-muted');
+        } else {
+          btn.classList.remove('bg-plate', 'text-ink', 'shadow-xs');
+          btn.classList.add('text-ink-muted');
+        }
+      });
+    };
+
+    modeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => activateTab(btn));
+    });
+
+    window.addEventListener('pagehide', () => controller.destroy(), { once: true });
+  }
+</script>

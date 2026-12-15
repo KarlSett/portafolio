@@ -1,0 +1,86 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { PROFILE } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${PROFILE.name} — Ingeniería en Sistemas, Web & 3D`,
+  description = `Portafolio de ${PROFILE.name}, estudiante de ${PROFILE.degree} en ${PROFILE.university}. Especializado en Astro, Next.js, Rust, Unity y gráficos interactivos en Three.js.`,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F2F4F7" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <script is:inline>
+      document.documentElement.classList.add('js-reveal');
+    </script>
+  </head>
+  <body class="min-h-screen bg-canvas text-ink antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-cobalt focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+    >
+      Ir al contenido principal
+    </a>
+
+    <slot />
+
+    <script>
+      const setupReveals = () => {
+        const targets = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+        if (!targets.length) return;
+
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced || !('IntersectionObserver' in window)) {
+          targets.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const el = entry.target as HTMLElement;
+              const delay = Number(el.dataset.revealDelay ?? '0');
+              if (delay > 0) {
+                el.style.transitionDelay = `${delay}ms`;
+              }
+              el.classList.add('is-visible');
+              observer.unobserve(el);
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -48px 0px',
+          }
+        );
+
+        targets.forEach((el) => observer.observe(el));
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupReveals, { once: true });
+      } else {
+        setupReveals();
+      }
+    </script>
+  </body>
+</html>

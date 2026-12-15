@@ -1,0 +1,190 @@
+---
+import { PROFILE } from '../data/portfolio';
+---
+
+<section id="contacto" class="py-20 sm:py-24">
+  <div class="mx-auto grid max-w-[1320px] grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-5" data-reveal>
+      <h2 class="font-display heading-balance text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+        Construyamos algo bien hecho.
+      </h2>
+      <p class="copy-pretty mt-4 text-base leading-relaxed text-ink-muted">
+        {PROFILE.availabilityNote}
+      </p>
+
+      <div class="mt-8 rounded-2xl border border-black/10 bg-plate p-5">
+        <p class="text-xs font-semibold tracking-wide text-ink-muted uppercase">Correo directo</p>
+        <p class="mt-1.5 font-mono text-sm font-medium text-ink">{PROFILE.email}</p>
+
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <button
+            id="copy-email-btn"
+            type="button"
+            data-email={PROFILE.email}
+            class="pressable inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2 text-xs font-medium text-white hover:bg-cobalt"
+          >
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="5" y="5" width="8.5" height="8.5" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+              <path
+                d="M11 5V3.5C11 2.95 10.55 2.5 10 2.5H3.5C2.95 2.5 2.5 2.95 2.5 3.5V10C2.5 10.55 2.95 11 3.5 11H5"
+                stroke="currentColor"
+                stroke-width="1.4"
+              />
+            </svg>
+            <span id="copy-email-label" class="transition-[opacity,filter] duration-150">Copiar correo</span>
+          </button>
+
+          <a
+            href={`mailto:${PROFILE.email}`}
+            class="pressable inline-flex items-center gap-2 rounded-xl border border-black/12 bg-canvas px-4 py-2 text-xs font-medium text-ink hover:border-black/30"
+          >
+            Abrir cliente de correo
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7" data-reveal data-reveal-delay="80">
+      <form
+        id="contact-form"
+        novalidate
+        class="rounded-2xl border border-black/10 bg-plate p-6 sm:p-8"
+      >
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label for="contact-name" class="block text-sm font-medium text-ink">Nombre</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Tu nombre"
+              class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-cobalt focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="contact-email" class="block text-sm font-medium text-ink">Correo</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="nombre@dominio.com"
+              class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-cobalt focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="mt-5">
+          <label for="contact-topic" class="block text-sm font-medium text-ink">Tipo de proyecto</label>
+          <select
+            id="contact-topic"
+            name="topic"
+            class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
+          >
+            <option value="Sitio web / Astro / Next.js">Sitio web / Astro / Next.js</option>
+            <option value="Experiencia 3D / Three.js / Unity">Experiencia 3D / Three.js / Unity</option>
+            <option value="Sistemas / Rust / Herramienta">Sistemas / Rust / Herramienta</option>
+            <option value="Colaboración o prácticas">Colaboración o prácticas</option>
+          </select>
+        </div>
+
+        <div class="mt-5">
+          <label for="contact-message" class="block text-sm font-medium text-ink">Mensaje</label>
+          <textarea
+            id="contact-message"
+            name="message"
+            rows="4"
+            required
+            placeholder="Cuéntame brevemente qué quieres construir, plazos o dudas técnicas."
+            class="mt-2 w-full rounded-xl border border-black/15 bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-cobalt focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <p id="contact-status" role="status" aria-live="polite" class="text-sm text-ink-muted">
+            Prepara el mensaje para enviarlo desde tu cliente de correo.
+          </p>
+
+          <button
+            type="submit"
+            class="pressable inline-flex items-center gap-2 rounded-xl bg-cobalt px-5 py-2.5 text-sm font-medium text-white hover:bg-cobalt-hover"
+          >
+            <span>Enviar mensaje</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById('copy-email-btn');
+  const copyLabel = document.getElementById('copy-email-label');
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('contact-status');
+
+  let copyTimeout: number | undefined;
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') ?? '';
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyLabel) {
+        copyLabel.style.filter = 'blur(1.5px)';
+        copyLabel.style.opacity = '0.7';
+        setTimeout(() => {
+          copyLabel.textContent = 'Correo copiado';
+          copyLabel.style.filter = 'blur(0px)';
+          copyLabel.style.opacity = '1';
+        }, 90);
+
+        window.clearTimeout(copyTimeout);
+        copyTimeout = window.setTimeout(() => {
+          copyLabel.textContent = 'Copiar correo';
+        }, 2200);
+      }
+    } catch {
+      if (copyLabel) copyLabel.textContent = email;
+    }
+  });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const topic = String(data.get('topic') ?? '').trim();
+    const message = String(data.get('message') ?? '').trim();
+
+    if (!name || !email || !email.includes('@') || !message) {
+      if (statusEl) {
+        statusEl.textContent = 'Completa tu nombre, un correo válido y el mensaje antes de enviar.';
+        statusEl.className = 'text-sm font-medium text-cobalt';
+      }
+      return;
+    }
+
+    const recipient = copyBtn?.getAttribute('data-email') ?? 'contacto@carlosperalta.dev';
+    const subject = encodeURIComponent(`[Portafolio] ${topic} — ${name}`);
+    const body = encodeURIComponent(`Nombre: ${name}\nCorreo: ${email}\nÁrea: ${topic}\n\n${message}`);
+
+    if (statusEl) {
+      statusEl.textContent = 'Borrador listo. Abriendo tu aplicación de correo…';
+      statusEl.className = 'text-sm font-medium text-ink';
+    }
+
+    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+  });
+</script>
